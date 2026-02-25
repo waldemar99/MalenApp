@@ -1,14 +1,125 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MalenApp</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 16px;
+      }
+
+      .controls {
+        display: grid;
+        gap: 8px;
+        max-width: 520px;
+        margin-bottom: 12px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 130px 1fr 40px;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .row-checkbox {
+        display: grid;
+        grid-template-columns: 130px auto 1fr;
+        align-items: center;
+        gap: 8px;
+      }
+
+      #canvas {
+        border: 1px solid #222;
+        display: block;
+      }
+
+      #groupInfo {
+        margin-top: 10px;
+      }
+
+      #clickInfo {
+        margin-top: 6px;
+      }
+
+      #cursorCounter {
+        position: fixed;
+        z-index: 9999;
+        pointer-events: none;
+        display: none;
+        min-width: 16px;
+        padding: 1px 5px;
+        border-radius: 10px;
+        background: rgba(20, 20, 20, 0.9);
+        color: #fff;
+        font-size: 11px;
+        line-height: 1.2;
+        font-weight: 600;
+      }
+    </style>
   </head>
   <body>
-    <div>
-      <canvas id="canvas" style="border: solid"> ></canvas>
-      <script type="module" src="main.js"></script>
+    <div class="controls">
+      <div class="row">
+        <label for="imageUpload">Lokales Bild:</label>
+        <input id="imageUpload" type="file" accept="image/*" />
+        <span></span>
+      </div>
+
+      <div class="row">
+        <label for="pixelSize">Pixelgroesse</label>
+        <input id="pixelSize" type="range" min="4" max="40" step="1" value="10" />
+        <span id="pixelSizeValue">10</span>
+      </div>
+
+      <div class="row">
+        <label for="rgbStep">RGB gemeinsam</label>
+        <input id="rgbStep" type="range" min="4" max="128" step="1" value="32" />
+        <span id="rgbStepValue">32</span>
+      </div>
+
+      <div class="row">
+        <label for="rStep">R-Toleranz</label>
+        <input id="rStep" type="range" min="4" max="128" step="1" value="32" />
+        <span id="rStepValue">32</span>
+      </div>
+
+      <div class="row">
+        <label for="gStep">G-Toleranz</label>
+        <input id="gStep" type="range" min="4" max="128" step="1" value="32" />
+        <span id="gStepValue">32</span>
+      </div>
+
+      <div class="row">
+        <label for="bStep">B-Toleranz</label>
+        <input id="bStep" type="range" min="4" max="128" step="1" value="32" />
+        <span id="bStepValue">32</span>
+      </div>
+
+      <div class="row">
+        <label for="contourMode">Konturmodus</label>
+        <select id="contourMode">
+          <option value="marching" selected>Marching Squares</option>
+          <option value="raster">Raster</option>
+        </select>
+        <span></span>
+      </div>
+
+      <div class="row-checkbox">
+        <label for="grayscaleToggle">Graustufen</label>
+        <input id="grayscaleToggle" type="checkbox" />
+        <span></span>
+      </div>
     </div>
+
+    <canvas id="canvas"></canvas>
+    <div id="groupInfo">Gruppen: 0</div>
+    <div id="clickInfo">Feldfarbe: -</div>
+    <div id="cursorCounter">0</div>
+
+    <script src="main.js" defer></script>
   </body>
 </html>
+
