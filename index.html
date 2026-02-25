@@ -3,68 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MalenApp</title>
-    <link rel="stylesheet" href="./css/styles.css" />
+    <title>MalenApp React</title>
   </head>
   <body>
-    <div class="controls">
-      <div class="row">
-        <label for="imageUpload">Lokales Bild:</label>
-        <input id="imageUpload" type="file" accept="image/*" />
-        <span></span>
-      </div>
-
-      <div class="row">
-        <label for="pixelSize">Pixelgroesse</label>
-        <input id="pixelSize" type="range" min="4" max="40" step="1" value="10" />
-        <span id="pixelSizeValue">10</span>
-      </div>
-
-      <div class="row">
-        <label for="rgbStep">RGB gemeinsam</label>
-        <input id="rgbStep" type="range" min="4" max="128" step="1" value="32" />
-        <span id="rgbStepValue">32</span>
-      </div>
-
-      <div class="row">
-        <label for="rStep">R-Toleranz</label>
-        <input id="rStep" type="range" min="4" max="128" step="1" value="32" />
-        <span id="rStepValue">32</span>
-      </div>
-
-      <div class="row">
-        <label for="gStep">G-Toleranz</label>
-        <input id="gStep" type="range" min="4" max="128" step="1" value="32" />
-        <span id="gStepValue">32</span>
-      </div>
-
-      <div class="row">
-        <label for="bStep">B-Toleranz</label>
-        <input id="bStep" type="range" min="4" max="128" step="1" value="32" />
-        <span id="bStepValue">32</span>
-      </div>
-
-      <div class="row">
-        <label for="contourMode">Konturmodus</label>
-        <select id="contourMode">
-          <option value="marching" selected>Marching Squares</option>
-          <option value="raster">Raster</option>
-        </select>
-        <span></span>
-      </div>
-
-      <div class="row-checkbox">
-        <label for="grayscaleToggle">Graustufen</label>
-        <input id="grayscaleToggle" type="checkbox" />
-        <span></span>
-      </div>
-    </div>
-
-    <canvas id="canvas"></canvas>
-    <div id="groupInfo">Gruppen: 0</div>
-    <div id="clickInfo">Feldfarbe: -</div>
-    <div id="cursorCounter">0</div>
-
-    <script type="module" src="./main.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
