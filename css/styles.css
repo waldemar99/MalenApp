@@ -1,0 +1,53 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 16px;
+}
+
+.controls {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+  margin-bottom: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 130px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+}
+
+.row-checkbox {
+  display: grid;
+  grid-template-columns: 130px auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+#canvas {
+  border: 1px solid #222;
+  display: block;
+}
+
+#groupInfo {
+  margin-top: 10px;
+}
+
+#clickInfo {
+  margin-top: 6px;
+}
+
+#cursorCounter {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  display: none;
+  min-width: 16px;
+  padding: 1px 5px;
+  border-radius: 10px;
+  background: rgba(20, 20, 20, 0.9);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 600;
+}
