@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+﻿import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULTS } from "./lib/config.js";
 import { toHexColor } from "./lib/color.js";
 import { asStep } from "./lib/number.js";
@@ -327,3 +327,4 @@ export default function App() {
     </>
   );
 }
+
