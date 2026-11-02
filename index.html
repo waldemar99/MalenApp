@@ -1,70 +1,42 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MalenApp</title>
-    <link rel="stylesheet" href="./css/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1e8" />
+    <title>MalenApp · Malen nach Zahlen</title>
+    <link rel="stylesheet" href="./css/styles.css?v=4" />
   </head>
   <body>
-    <div class="controls">
-      <div class="row">
-        <label for="imageUpload">Lokales Bild:</label>
-        <input id="imageUpload" type="file" accept="image/*" />
-        <span></span>
-      </div>
-
-      <div class="row">
-        <label for="pixelSize">Pixelgroesse</label>
-        <input id="pixelSize" type="range" min="4" max="40" step="1" value="10" />
-        <span id="pixelSizeValue">10</span>
-      </div>
-
-      <div class="row">
-        <label for="rgbStep">RGB gemeinsam</label>
-        <input id="rgbStep" type="range" min="4" max="128" step="1" value="32" />
-        <span id="rgbStepValue">32</span>
-      </div>
-
-      <div class="row">
-        <label for="rStep">R-Toleranz</label>
-        <input id="rStep" type="range" min="4" max="128" step="1" value="32" />
-        <span id="rStepValue">32</span>
-      </div>
-
-      <div class="row">
-        <label for="gStep">G-Toleranz</label>
-        <input id="gStep" type="range" min="4" max="128" step="1" value="32" />
-        <span id="gStepValue">32</span>
-      </div>
-
-      <div class="row">
-        <label for="bStep">B-Toleranz</label>
-        <input id="bStep" type="range" min="4" max="128" step="1" value="32" />
-        <span id="bStepValue">32</span>
-      </div>
-
-      <div class="row">
-        <label for="contourMode">Konturmodus</label>
-        <select id="contourMode">
-          <option value="marching" selected>Marching Squares</option>
-          <option value="raster">Raster</option>
-        </select>
-        <span></span>
-      </div>
-
-      <div class="row-checkbox">
-        <label for="grayscaleToggle">Graustufen</label>
-        <input id="grayscaleToggle" type="checkbox" />
-        <span></span>
-      </div>
-    </div>
-
-    <canvas id="canvas"></canvas>
-    <div id="groupInfo">Gruppen: 0</div>
-    <div id="clickInfo">Feldfarbe: -</div>
-    <div id="cursorCounter">0</div>
-
-    <script type="module" src="./main.js"></script>
+    <main>
+      <header><p class="eyebrow">Dein Bild. Deine Farben.</p><h1>Malen nach Zahlen</h1></header>
+      <details class="motif-library" id="motifLibrary" open>
+        <summary>Dein nächstes Lieblingsmotiv <span class="motif-count">10 Motive</span></summary>
+        <p class="motif-intro">Eine kleine Auszeit in Farbe. Wähle ein Motiv und male Feld für Feld.</p>
+        <div id="motifGallery" class="motif-gallery" aria-label="Motivauswahl"></div>
+      </details>
+      <details class="settings">
+        <summary>Bild &amp; Vorlage</summary>
+        <div class="controls">
+          <label>Bild auswaehlen <input id="imageUpload" type="file" accept="image/*" /></label>
+          <label>Farben <select id="colorCount"><option>8</option><option selected>12</option><option>24</option><option>36</option></select></label>
+          <label>Details <select id="detail"><option value="24">Grob</option><option value="16" selected>Mittel</option><option value="8">Fein</option></select></label>
+          <button id="generate" disabled>Neue Vorlage erstellen</button>
+        </div>
+      </details>
+      <section class="workspace" aria-label="Malvorlage">
+        <h2 id="motifName" class="motif-name">Deine Malvorlage</h2>
+        <div class="toolbar">
+          <label><input id="preview" type="checkbox" /> Farbvorlage ansehen</label>
+          <div><button id="zoomOut" aria-label="Verkleinern">−</button><button id="fit">Einpassen</button><button id="zoomIn" aria-label="Vergroessern">+</button></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="canvas" aria-label="Nummerierte Malfelder"></canvas></div>
+        <p class="hint">Farbe waehlen, passende Zahl antippen. Mit zwei Fingern zoomen und verschieben.</p>
+      </section>
+      <section class="palette-panel" aria-label="Farbpalette"><h2>Deine Farben</h2><div id="palette" class="palette"></div></section>
+      <section class="status"><p id="message" role="status" aria-live="polite">Vorlage wird geladen ...</p><progress id="progressBar" max="1" value="0" aria-label="Ausmalfortschritt"></progress><p id="progress"></p><small id="saveStatus" role="status"></small><button id="reset" class="reset">Fortschritt zuruecksetzen</button></section>
+    </main>
+    <div id="cursorCounter" hidden></div>
+    <script type="module" src="./main.js?v=4"></script>
   </body>
 </html>
